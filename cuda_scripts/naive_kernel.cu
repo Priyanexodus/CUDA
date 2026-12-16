@@ -8,7 +8,7 @@ __global__ void naive_kernel(int M, int N, int K, float* A, float* B, float* C, 
 
     if( row<M && col<N){
         float sum = 0.0f;
-        for(int k=0; k<K; k++){
+        for(int k=0; k<K; ++k){
             sum += A[row*K+k] * B[k*N+col];
         }
         C[row*N+col] = alpha*sum + beta*c[row*N+col];
